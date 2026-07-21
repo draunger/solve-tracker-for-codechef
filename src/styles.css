@@ -1,0 +1,183 @@
+/* styles.css — visuals for CodeChef Heatmap+ (matches CodeChef's native heatmap) */
+
+/* box-sizing on everything we create keeps padding from breaking layout */
+.cch-panel, .cch-panel * { box-sizing: border-box; }
+
+/* ---- The panel: NO box, and text INHERITS CodeChef's color ----
+   Inheriting is the trick that makes us adapt to light mode, dark mode,
+   AND color extensions like Dark Reader — whatever CodeChef's own heading
+   looks like, ours matches automatically. */
+.cch-panel {
+  width: 100%;
+  max-width: 100%;
+  margin: 24px 0;
+  color: inherit;
+  font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* ---- Header row: title left, range dropdown right ---- */
+.cch-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  gap: 12px;
+}
+.cch-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: inherit;
+}
+/* muted bits use opacity (not a fixed gray) so they adapt to any theme */
+.cch-sub {
+  font-size: 12px;
+  font-weight: 400;
+  margin-left: 6px;
+  opacity: 0.6;
+}
+.cch-loader {
+  font-size: 13px;
+  opacity: 0.7;
+}
+
+/* ---- The range dropdown: transparent bg + inherited text + custom arrow ---- */
+.cch-year-select {
+  flex: 0 0 auto;
+  width: auto;
+  min-width: 150px;
+  max-width: 200px;
+  color: inherit;
+  background-color: transparent;
+  border: 1px solid rgba(128, 128, 128, 0.45);
+  border-radius: 6px;
+  padding: 6px 30px 6px 12px; /* extra right padding for the arrow */
+  font-size: 14px;
+  cursor: pointer;
+  /* remove the OS arrow, draw our own downward chevron */
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'><path d='M2 4l4 4 4-4' fill='none' stroke='%23888' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+}
+
+/* ---- Layout: day labels column + the scrollable grid area ---- */
+.cch-body {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.cch-left {
+  display: flex;
+  flex-direction: column;
+}
+.cch-months-spacer {
+  height: 16px;
+  margin-bottom: 4px;
+}
+.cch-daylabels {
+  display: grid;
+  grid-template-rows: repeat(7, 15px);
+  gap: 4px;
+}
+.cch-day {
+  font-size: 11px;
+  line-height: 15px;
+  padding-right: 6px;
+  white-space: nowrap;
+  opacity: 0.6;
+}
+
+/* ---- Scroll container: keeps a wide grid from overflowing the page ---- */
+.cch-grid-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  padding-bottom: 6px;
+}
+
+/* ---- Month labels row (aligned to the same columns as the grid) ---- */
+.cch-months {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 15px;
+  gap: 4px;
+  height: 16px;
+  margin-bottom: 4px;
+}
+.cch-month {
+  font-size: 11px;
+  white-space: nowrap;
+  opacity: 0.6;
+}
+
+/* ---- The grid: 7 rows (days), columns flow automatically (weeks) ---- */
+.cch-grid {
+  display: grid;
+  grid-template-rows: repeat(7, 15px);
+  grid-auto-flow: column;
+  grid-auto-columns: 15px;
+  gap: 4px;
+  width: max-content;
+}
+
+/* ---- One day cell ---- */
+.cch-cell {
+  width: 15px;
+  height: 15px;
+  border-radius: 3px;
+  background: #ebedf0; /* empty = light gray, like CodeChef */
+}
+
+/* Color scale — GitHub/CodeChef classic greens */
+.cch-level-0 { background: #ebedf0; }
+.cch-level-1 { background: #c6e48b; }
+.cch-level-2 { background: #7bc96f; }
+.cch-level-3 { background: #239a3b; }
+.cch-level-4 { background: #196127; }
+
+.cch-cell:not(.cch-level-0):hover {
+  outline: 1px solid rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+}
+
+/* ---- The floating tooltip ----
+   Styled light; Dark Reader / dark mode inverts it along with the page. */
+.cch-tooltip {
+  position: absolute;
+  z-index: 99999;
+  min-width: 200px;
+  max-width: 320px;
+  background: #ffffff;
+  border: 1px solid #d0d7de;
+  border-radius: 8px;
+  padding: 10px 12px;
+  color: #1a1a1a;
+  font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 12px;
+  box-shadow: 0 6px 20px rgba(140, 149, 159, 0.35);
+  pointer-events: auto; /* must be clickable so you can open problem links */
+}
+.cch-tip-date {
+  font-weight: 600;
+  margin-bottom: 8px;
+  border-bottom: 1px solid #d0d7de;
+  padding-bottom: 6px;
+}
+.cch-tip-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 0;
+}
+.cch-tip-row a {
+  color: #0969da;
+  text-decoration: none;
+}
+.cch-tip-row a:hover {
+  text-decoration: underline;
+}
+.cch-tip-meta {
+  margin-left: auto;
+  color: #6e7781;
+  font-size: 11px;
+}
