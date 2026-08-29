@@ -63,6 +63,34 @@ function makeLoader() {
   return box;
 }
 
+/**
+ * Wait for the profile section we attach to.
+ * We run at document_idle, but CodeChef fills the profile in client-side — so
+ * on a slow load the "Submissions Heat Map" / "Rating Graph" headings simply
+ * do not exist yet, findPlacement() returns null, and we used to give up
+ * forever (the panel then never appears at all). Watch for them instead.
+ */
+function waitForPlacement(timeoutMs = 15000) {
+  return new Promise((resolve) => {
+    const found = findPlacement();
+    if (found) return resolve(found);
+
+    const observer = new MutationObserver(() => {
+      const p = findPlacement();
+      if (!p) return;
+      observer.disconnect();
+      clearTimeout(timer);
+      resolve(p);
+    });
+    observer.observe(document.body, { childList: true, subtree: true });
+
+    const timer = setTimeout(() => {
+      observer.disconnect();
+      resolve(null);
+    }, timeoutMs);
+  });
+}
+
 async function main() {
   const handle = getHandleFromUrl();
   if (!handle) return; // not a profile page we understand
@@ -70,11 +98,14 @@ async function main() {
   // Avoid injecting twice (CodeChef is a single-page-ish app).
   if (document.querySelector(".cch-panel")) return;
 
-  const placement = findPlacement();
+  const placement = await waitForPlacement();
   if (!placement) {
     console.warn("[CCHeatmap] Could not find the heatmap section to attach to.");
     return;
   }
+
+  // The section may have appeared while we waited — re-check the guard.
+  if (document.querySelector(".cch-panel")) return;
 
   // Show a loader immediately so the user knows something is happening.
   const loader = makeLoader();
