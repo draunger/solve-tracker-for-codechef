@@ -17,6 +17,8 @@ CodeChef's built-in heatmap only shows *how many* submissions you made on a day.
 - **Theme-aware** — matches CodeChef in light and dark mode, and works with the Dark Reader extension
 - **Always up to date** — newly solved problems appear automatically (stale-while-revalidate), no manual refresh
 - **Fast** — data is cached locally and refreshed quietly in the background
+- **Contest solve counts** — a Codeforces-style "Solved: X out of Y" badge on each
+  row of the Past Contests list, counted from your own submission history
 
 ## 📸 Screenshots
 
@@ -44,6 +46,14 @@ Profile page loads
          │               { date, problem, verdict, lang } objects
          └─> heatmap.js  groups by day and renders the interactive
                          grid + hover tooltips
+
+Contests page loads (codechef.com/contests)
+   └─> contests.js     counts accepted problems per contest from the
+   │                   cached submission history, and reads each
+   │                   contest's problem count from /api/contests/<CODE>
+   └─> contests-ui.js  finds the Past Contests table and hangs a
+                       "Solved: X out of Y" badge on each row, resolving
+                       rows lazily as they scroll into view
 ```
 
 ### Engineering highlights

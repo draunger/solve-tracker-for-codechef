@@ -181,3 +181,18 @@
   color: #6e7781;
   font-size: 11px;
 }
+
+/* ---- "Solved: X out of Y" badge on the Past Contests table ---- */
+.ccst-badge {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  opacity: 0.85;
+  color: inherit; /* inherit, so we follow CodeChef's light/dark theme */
+}
+.ccst-badge-loading { opacity: 0.4; font-weight: 400; }
+.ccst-badge-empty   { opacity: 0.45; font-weight: 400; }
+.ccst-badge-some    { color: #7bc96f; }
+.ccst-badge-full    { color: #239a3b; }
